@@ -13,6 +13,33 @@ document.addEventListener("DOMContentLoaded", function () {
     const hardLabel = document.getElementById("hard-label");
 
     const cardStatsContainer = document.getElementById("stats-cards");
+    const themeToggle = document.getElementById("theme-toggle");
+
+    // Theme management
+    function initTheme() {
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+    }
+
+    function toggleTheme() {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        updateThemeIcon(newTheme);
+    }
+
+    function updateThemeIcon(theme) {
+        const icon = themeToggle.querySelector('i');
+        if (theme === 'dark') {
+            icon.className = 'fas fa-moon';
+        } else {
+            icon.className = 'fas fa-sun';
+        }
+    }
+
+    themeToggle.addEventListener('click', toggleTheme);
 
     function validateUsername(username) {
         if (username.trim() === "") {
@@ -63,7 +90,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const data = await response.json();
 
-        // ✅ Correct validation based on actual API
         if (!data || data.totalSolved === undefined) {
             throw new Error("User not found.");
         }
@@ -109,10 +135,12 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // NEW: Enter key support
     usernameInput.addEventListener("keypress", function (e) {
         if (e.key === "Enter") {
             searchButton.click();
         }
     });
+
+    // Initialize theme
+    initTheme();
 });

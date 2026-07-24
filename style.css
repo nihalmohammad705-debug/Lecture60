@@ -5,31 +5,106 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+/* CSS Variables for Theme Support */
+:root {
+    --bg-gradient-1: #1f1c2c;
+    --bg-gradient-2: #928dab;
+    --container-bg: #2b2e4a;
+    --text-color: #ffffff;
+    --accent-color: #fddb3a;
+    --accent-hover: #ffc107;
+    --card-bg: #e94f37;
+    --card-hover: #d2270d;
+    --shadow-color: rgba(0, 0, 0, 0.5);
+    --border-color: #3a3a52;
+    --input-bg: #ffffff;
+    --input-text: #1f1c2c;
+    --loader-border: #f3f3f3;
+    --loader-top: #fddb3a;
+    --circle-bg: #3a3a52;
+    --progress-easy: #00c9a7;
+    --progress-medium: #fdcb6e;
+    --progress-hard: #e17055;
+    --error-color: #ff6b6b;
+}
+
+[data-theme="light"] {
+    --bg-gradient-1: #f5f7fa;
+    --bg-gradient-2: #c3cfe2;
+    --container-bg: #ffffff;
+    --text-color: #1f1c2c;
+    --accent-color: #6c5ce7;
+    --accent-hover: #5a4bd1;
+    --card-bg: #6c5ce7;
+    --card-hover: #5a4bd1;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --border-color: #e0e0e0;
+    --input-bg: #f5f5f5;
+    --input-text: #050505;
+    --loader-border: #e0e0e0;
+    --loader-top: #6c5ce7;
+    --circle-bg: #e8e8e8;
+    --progress-easy: #00b894;
+    --progress-medium: #fdcb6e;
+    --progress-hard: #e17055;
+    --error-color: #d63031;
+}
+
 body {
-    background: linear-gradient(135deg, #1f1c2c, #928dab);
-    color: #ffffff;
-    height: 100vh;
+    background: linear-gradient(135deg, var(--bg-gradient-1), var(--bg-gradient-2));
+    color: var(--text-color);
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 20px;
+    transition: background 0.3s ease;
 }
 
 .container {
-    background-color: #2b2e4a;
+    background-color: var(--container-bg);
     padding: 30px;
     border-radius: 12px;
     width: 90%;
     max-width: 700px;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 20px 60px var(--shadow-color);
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
+    position: relative;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--accent-color);
+    border: none;
+    color: var(--text-color);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.theme-toggle:hover {
+    transform: rotate(30deg) scale(1.1);
+    background: var(--accent-hover);
 }
 
 h1 {
     font-size: 2.2rem;
     text-align: center;
-    color: #fddb3a;
+    color: var(--accent-color);
+    transition: color 0.3s ease;
 }
 
 .user-container {
@@ -47,25 +122,39 @@ h1 {
     width: 75%;
     padding: 10px;
     border-radius: 6px;
-    border: none;
+    border: 2px solid var(--border-color);
     outline: none;
     font-size: 1rem;
+    background: var(--input-bg);
+    color: var(--input-text);
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+#user-input:focus {
+    border-color: var(--accent-color);
 }
 
 #search-button {
-    background-color: #fddb3a;
-    color: #1f1c2c;
+    background-color: rgb(233, 121, 121);
+    color: var(--input-text);
     border: none;
     padding: 10px 16px;
     font-weight: bold;
     font-size: 1rem;
     border-radius: 6px;
     cursor: pointer;
-    transition: background 0.3s ease;
+    transition: all 0.3s ease;
 }
 
-#search-button:hover {
-    background-color: #ffc107;
+#search-button:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(253, 219, 58, 0.3);
+}
+
+#search-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 .stats-container {
@@ -90,17 +179,17 @@ h1 {
     width: 120px;
     height: 120px;
     border-radius: 50%;
-    border: 4px solid #00c9a7;
+    border: 4px solid var(--progress-easy);
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1rem;
     font-weight: bold;
-    color: white;
-    background: conic-gradient(#00c9a7 var(--progress-degree, 0%), #3a3a52 0%);
+    color: var(--text-color);
+    background: conic-gradient(var(--progress-easy) var(--progress-degree, 0%), var(--circle-bg) 0%);
     flex-direction: column;
-    transition: transform 0.3s ease, background-color 0.3s ease;
+    transition: all 0.3s ease;
 }
 
 .circle span {
@@ -109,10 +198,24 @@ h1 {
 }
 
 .circle:hover {
-    color: #ffc107;
-    background-color: rgb(75, 6, 179);
+    color: var(--accent-color);
     transform: scale(1.05);
     cursor: pointer;
+    box-shadow: 0 0 30px rgba(253, 219, 58, 0.2);
+}
+
+.easy-progress {
+    --progress-color: var(--progress-easy);
+}
+
+.medium-progress {
+    --progress-color: var(--progress-medium);
+    border-color: var(--progress-medium);
+}
+
+.hard-progress {
+    --progress-color: var(--progress-hard);
+    border-color: var(--progress-hard);
 }
 
 .stats-cards {
@@ -123,21 +226,22 @@ h1 {
 }
 
 .card {
-    background-color: #e94f37; /* Changed card base color */
+    background-color: var(--card-bg);
     color: #ffffff;
     padding: 15px;
     border-radius: 10px;
     width: 45%;
     min-width: 130px;
     text-align: center;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-    transition: transform 0.2s ease, background-color 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
 }
 
 .card:hover {
     transform: scale(1.05);
-    background-color: #d2270d; 
+    background-color: var(--card-hover);
     cursor: pointer;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
 }
 
 .card h4 {
@@ -153,13 +257,14 @@ h1 {
 
 /* Loader */
 .loader {
-    border: 5px solid #f3f3f3;
-    border-top: 5px solid #fddb3a;
+    border: 5px solid var(--loader-border);
+    border-top: 5px solid var(--loader-top);
     border-radius: 50%;
     width: 40px;
     height: 40px;
     animation: spin 1s linear infinite;
     margin: 0 auto;
+    transition: border-color 0.3s ease;
 }
 
 .hidden {
@@ -174,7 +279,7 @@ h1 {
 
 /* Error text */
 .error {
-    color: red;
+    color: var(--error-color);
     text-align: center;
     font-weight: bold;
 }
@@ -192,5 +297,10 @@ h1 {
 
     #search-button {
         width: 100%;
+    }
+
+    .circle {
+        width: 100px;
+        height: 100px;
     }
 }
