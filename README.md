@@ -136,7 +136,7 @@ This project was developed as part of my learning journey through the **Web Deve
 - **Original Project**: LeetCode Stats Tracker (built during the course)
 
 ### My Enhancements
-- 🌓 Dark/Light theme toggle with localStorage persistence
+- Dark/Light theme toggle with localStorage persistence
 - CSS variables implementation for easy theming
 - Modern UI refinements with smooth transitions
 - Improved hover effects and visual feedback
