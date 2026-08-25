@@ -12,8 +12,39 @@ document.addEventListener("DOMContentLoaded", function () {
   const mediumLabel = document.getElementById("medium-label");
   const hardLabel = document.getElementById("hard-label");
 
+<<<<<<< HEAD
   const cardStatsContainer = document.getElementById("stats-cards");
   const themeToggle = document.getElementById("theme-toggle");
+=======
+    const cardStatsContainer = document.getElementById("stats-cards");
+    const themeToggle = document.getElementById("theme-toggle");
+
+    // Theme management
+    function initTheme() {
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+    }
+
+    function toggleTheme() {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        updateThemeIcon(newTheme);
+    }
+
+    function updateThemeIcon(theme) {
+        const icon = themeToggle.querySelector('i');
+        if (theme === 'dark') {
+            icon.className = 'fas fa-moon';
+        } else {
+            icon.className = 'fas fa-sun';
+        }
+    }
+
+    themeToggle.addEventListener('click', toggleTheme);
+>>>>>>> 5f74446e15b38cb4b331f3aed4b84df092617a7d
 
   // Theme management
   function initTheme() {
@@ -92,7 +123,13 @@ document.addEventListener("DOMContentLoaded", function () {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
+<<<<<<< HEAD
       const data = await response.json();
+=======
+        if (!data || data.totalSolved === undefined) {
+            throw new Error("User not found.");
+        }
+>>>>>>> 5f74446e15b38cb4b331f3aed4b84df092617a7d
 
       if (!data || data.totalSolved === undefined) {
         throw new Error("User not found.");
@@ -163,6 +200,17 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
+<<<<<<< HEAD
   // Initialize theme
   initTheme();
+=======
+    usernameInput.addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+            searchButton.click();
+        }
+    });
+
+    // Initialize theme
+    initTheme();
+>>>>>>> 5f74446e15b38cb4b331f3aed4b84df092617a7d
 });
